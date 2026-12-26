@@ -165,7 +165,8 @@ section.on{animation:in .4s cubic-bezier(.2,.8,.2,1)}
 <pre>{"titulo":"Nuestro juego",
  "suave":["{sub}, abraza a {dom}"],
  "picante":["{dom}, besa a {sub}"],
- "intenso":["{sub}, masajea a {dom}"]}</pre>
+ "intenso":["{sub}, masajea a {dom}"],
+ "final":["En la ducha","Donde elija {dom}"]}</pre>
 </section>
 </main>
 <div id="timer" role="dialog" aria-label="Temporizador" hidden><p id="ttext"></p><div id="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle id="arc" cx="50" cy="50" r="46" pathLength="100"/></svg><b id="tnum"></b></div><button class="main" id="tpause">Pausar</button><button id="tclose">Cerrar</button></div>
@@ -225,18 +226,29 @@ function counts(){
   seg('num',o.map(n=>[n,n]),o.includes(prev)?prev:max);
 }
 const TEXT=['texto','text','reto','pregunta','carta','contenido','description','descripcion'],CAT=['categoria','categoría','category','tipo','nivel'],LIST=['cartas','cards','mazo','deck','preguntas','retos'];
+// Sitios para la carta final; se pueden cambiar con la lista "final" del JSON
+const FINAL=['En la cama','En la ducha','En el sofá','En la alfombra','Frente al espejo','Contra la pared','Donde elija {dom}','Donde elija {sub}'];
+let finals=FINAL,ended=false,place='';
+function ending(){
+  ended=true;offer(0);
+  const o=finals.filter(x=>x!==place);place=rnd(o.length?o:finals);
+  $('meta').textContent='Se acaba';$('card').dataset.l=2;$('stack').dataset.left=0;
+  const n=[$('p1').value.trim(),$('p2').value.trim()];
+  $('text').textContent=place.replace(/\{(dom|sub)\}/gi,(m,k)=>n[k.toLowerCase()==='sub'?1:0]);$('count').textContent='Fin de la partida';$('prog').value=$('prog').max;
+  $('next').textContent='Otro sitio';$('next').disabled=false;$('pass').textContent='Jugar otra vez';anim($('card'));
+}
 function parse(node,cat,out){
   if(typeof node==='string'){if(node.trim())out.push({t:node,c:cat});return}
   if(Array.isArray(node)){node.forEach(n=>parse(n,cat,out));return}
   if(!node||typeof node!=='object')return;
   const tk=TEXT.find(k=>typeof node[k]==='string'),ck=CAT.find(k=>typeof node[k]==='string');
   if(tk){out.push({t:node[tk],c:ck?node[ck]:cat});return}
-  for(const [k,v] of Object.entries(node))if(k!=='dados'&&v&&typeof v==='object')parse(v,LIST.includes(k)?cat:k,out);
+  for(const [k,v] of Object.entries(node))if(k!=='dados'&&k!=='final'&&v&&typeof v==='object')parse(v,LIST.includes(k)?cat:k,out);
 }
 function load(raw){
   const data=JSON.parse(raw.replace(/^\uFEFF/,'')),out=[];parse(data,'',out);
   if(!out.length)throw new Error('No he encontrado retos en el archivo.');
-  all=out;
+  all=out;const f=Array.isArray(data.final)?data.final.filter(x=>typeof x==='string'&&x.trim()):[];finals=f.length?f:FINAL;
   $('name').textContent=String(data.titulo||data.title||'personalizado');
 }
 function go(id){if(id==='home'||id==='deck')home();stopTimer();clearTimeout(spinT);$('spin').disabled=$('other').disabled=false;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -290,7 +302,7 @@ function show(c){
   $('stack').dataset.left=Math.min(deck.length,2);
   $('prog').value=$('prog').max-deck.length;
   $('count').textContent=deck.length?'Quedan '+deck.length:'Era el último reto';
-  $('next').disabled=!deck.length;anim($('card'));
+  ended=false;$('pass').textContent='Pasar';$('next').disabled=false;$('next').textContent=deck.length?'Siguiente reto':'Ver dónde se acaba';anim($('card'));
 }
 function choose(){
   const p=pool();let six;
@@ -313,7 +325,7 @@ function wheel(){
   $('opts').replaceChildren(...labels.map(x=>{const li=document.createElement('li');li.textContent=x.t;return li}));
 }
 function start(){
-  layout(false);
+  ended=false;layout(false);
   go('play');offer(0);turn=0;seen=new Set();$('ptitle').textContent=GAMES[game][1];
   document.querySelectorAll('[data-g]').forEach(e=>e.hidden=e.dataset.g!==game);
   if(game==='cartas'){
@@ -343,8 +355,9 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go)
 $('quit').onclick=()=>go(game==='rapido'?'home':'setup');
 $('open').onclick=()=>go('deck');
 $('start').onclick=start;
-$('next').onclick=()=>{if(game==='rapido')another();else if(deck.length)show(deck.pop())};
+$('next').onclick=()=>{if(game==='rapido')another();else if(deck.length)show(deck.pop());else ending()};
 $('pass').onclick=()=>{
+  if(ended&&game==='cartas'){go('setup');return}
   if(game==='rapido'){flip=!flip;quickText();anim($('card'));return}
   const spare=fresh(pool().filter(x=>x.c===cur.c&&!seen.has(x)&&!deck.includes(x)))[0];
   if(!spare&&!deck.length){$('count').textContent='No quedan retos para cambiar';return}
