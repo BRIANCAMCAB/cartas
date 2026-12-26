@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartas para dos</title>
+<meta name="claude:search" content="Juego de cartas para parejas. Se carga un archivo JSON o se pega su contenido, se baraja el mazo y se van sacando cartas por turnos, con filtro por categoría. Diseño en tonos ciruela y coral.">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#e8f0ff;--tx:#0d1f4a;--soft:#4a5d8a;--card:#fff;--ac:#2456e6;--on:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#071230;--tx:#e8efff;--soft:#9db1de;--card:#11224f;--ac:#6f9bff;--on:#06102b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#071230;--tx:#e8efff;--soft:#9db1de;--card:#11224f;--ac:#6f9bff;--on:#06102b}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+main{max-width:420px;margin:auto;padding:24px 18px;text-align:center}
+h1{font:800 2rem/1.1 system-ui,sans-serif;margin:0 0 8px}
+p{color:var(--soft);margin:8px 0}
+button,.file,select{font:inherit;border-radius:99px;border:2px solid var(--ac);padding:10px 20px;cursor:pointer;background:transparent;color:var(--tx)}
+.main{background:var(--ac);color:var(--on);font-weight:600}
+.file{display:inline-block;margin:12px 0}
+input[type=file]{position:absolute;opacity:0;width:1px}
+.file:focus-within,button:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+textarea{width:100%;height:110px;background:var(--card);color:var(--tx);border:0;border-radius:12px;padding:10px;font:13px monospace}
+pre{text-align:left;overflow-x:auto;background:var(--card);padding:12px;border-radius:12px;font-size:13px}
+#card{width:100%;max-width:290px;min-height:470px;margin:18px auto;padding:30px 24px;border-radius:28px;background:linear-gradient(165deg,#3b6ff0,#132a75);color:#fff;border:8px solid var(--card);box-shadow:0 0 0 2px var(--ac),0 18px 36px #06102b55;display:flex;flex-direction:column;justify-content:center;gap:20px;overflow-wrap:anywhere}
+#meta{color:#d3e0ff;font-weight:600}
+#text{font:600 1.6rem/1.35 system-ui,sans-serif}
+#next{width:100%;max-width:290px;padding:15px;font-size:1.15rem}
+input,select{background:var(--card);color:var(--tx);border:2px solid var(--ac);border-radius:12px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+#swap{appearance:none;-webkit-appearance:none;width:56px;height:32px;margin:0;padding:3px;border-radius:99px;border:0;background:#8b97b8;cursor:pointer}
+#swap::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+#swap:checked{background:var(--ac)}
+#swap:checked::before{transform:translateX(24px)}
+#swap:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.flip{animation:f .35s}@keyframes f{from{transform:rotateY(80deg)}}}
+body{font-family:-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{padding:20px 16px 28px}
+h1{font-size:2.1rem;letter-spacing:-.02em}
+button,.file{min-height:50px;border-radius:16px;font-weight:600;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active{transform:scale(.97)}
+details{background:var(--card);border-radius:20px;padding:12px 16px;text-align:left;box-shadow:0 8px 24px #06102b1f}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details label{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+details .row{display:block}
+details .row label{margin:10px 0}
+details input,details select{flex:none;width:62%;min-height:44px;font:16px -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);border:0;border-radius:12px;padding:8px 12px}
+details pre{background:var(--bg)}
+#card{max-width:320px;min-height:min(58vh,500px);border-width:6px;border-radius:32px}
+#game .row:last-child button{flex:1}
+#game .row:last-child #next{flex-basis:100%;max-width:320px;min-height:58px}
+#game:not(.on) :is(#card,#count,#next,#pass,#back){display:none}
+#game.on :is(#set,#pre,#name){display:none}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cartas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<main>
+<h1>Cartas para dos</h1>
+
+<section id="load">
+<p>Retos para dos en tres niveles.</p>
+<div class="row"><button class="main" id="demo">Jugar con los retos incluidos</button></div>
+<p>o carga vuestro mazo en JSON</p>
+<label class="file main">Elegir archivo<input type="file" id="file" accept=".json,application/json"></label>
+<p>o pega aquí el contenido</p>
+<textarea id="paste" aria-label="Contenido JSON"></textarea>
+<div class="row"><button id="use">Usar texto pegado</button></div>
+<p id="err" role="alert"></p>
+<details><summary>Formato de ejemplo</summary>
+<pre>{
+  "titulo": "Nuestro juego",
+  "suave": ["{sub}, abraza a {dom}"],
+  "picante": ["{dom}, besa el cuello de {sub}"],
+  "intenso": ["{sub}, quítale una prenda a {dom}"]
+}</pre></details>
+</section>
+
+<section id="game" hidden>
+<p id="name"></p>
+<details id="set" open><summary onclick="return false">Ajustes de la partida</summary>
+<div class="row">
+<label><span id="l1">Dom</span> <input id="p1" aria-label="Nombre del dom" placeholder="Nombre del dom" size="12" style="font-size:16px;padding:8px"></label>
+<label><span id="l2">Sub</span> <input id="p2" aria-label="Nombre del sub" placeholder="Nombre del sub" size="16" style="font-size:16px;padding:8px"></label>
+</div>
+<p><label>Roles <select id="roles" style="font-size:16px;padding:6px"><option value="fijo">Uno dom y otro sub</option><option value="switch">Los dos switch</option></select></label></p>
+<p><label>Modo <select id="mode" style="font-size:16px;padding:6px"><option value="progresivo">Progresivo</option><option value="suave">Suave</option><option value="picante">Picante</option><option value="intenso">Intenso</option></select></label></p>
+<p><label>Cartas a sacar <select id="num" style="font-size:16px;padding:6px"></select></label></p>
+</details>
+<div id="pre">
+<p>Antes de empezar, acordad los límites. Si alguien dice «rojo», se para.</p>
+<p id="warn" role="alert"></p>
+<div class="row"><button class="main" id="start" style="width:100%">Empezar</button><button id="change">Cambiar mazo</button></div>
+</div>
+<div id="card" aria-live="polite"><p id="meta"></p><div id="text"></div></div>
+<p id="count"></p>
+<div class="row"><button class="main" id="next">Sacar carta</button><button id="pass">Pasar carta</button><button id="back">Ajustes</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let all=[],deck=[],turn=0,title='',cur=null,seen=new Set(),used={};
+try{used=JSON.parse(localStorage.getItem('usadas'))||{}}catch(e){}
+const fresh=a=>mix(a).sort((x,y)=>(used[x.t]||0)-(used[y.t]||0));
+const TEXT=['texto','text','pregunta','reto','carta','contenido','question','description','descripcion','descripción','prompt','accion','acción'];
+const CAT=['categoria','categoría','category','tipo','type','nivel'];
+const LIST=['cartas','cards','mazo','deck','preguntas','retos'];
+
+// Acepta listas de textos, listas de objetos u objetos agrupados por categoría
+function parse(node,cat,out){
+  if(typeof node==='string'){if(node.trim())out.push({t:node,c:cat});return}
+  if(Array.isArray(node)){node.forEach(n=>parse(n,cat,out));return}
+  if(!node||typeof node!=='object')return;
+  const tk=TEXT.find(k=>typeof node[k]==='string');
+  const ck=CAT.find(k=>['string','number'].includes(typeof node[k]));
+  const c=ck?String(node[ck]):cat;
+  if(tk){
+    const head=node.titulo||node.título||node.title;
+    out.push({t:(typeof head==='string'?head+'\n\n':'')+node[tk],c});return;
+  }
+  for(const [k,v] of Object.entries(node))
+    if(v&&typeof v==='object')parse(v,LIST.includes(k.toLowerCase())?c:k,out);
+}
+function load(raw,save){
+  try{
+    const data=JSON.parse(raw.replace(/^\uFEFF/,''));
+    const out=[];parse(data,'',out);
+    if(!out.length)throw new Error('No he encontrado cartas. Revisa el formato de ejemplo.');
+    all=out;title=String(data.titulo||data.title||data.nombre||'Vuestro mazo');
+    if(save){try{localStorage.setItem('mazo',raw)}catch(e){}}
+    fill();
+    $('name').textContent=title;$('err').textContent='';
+    $('load').hidden=true;$('game').hidden=false;
+    reset();
+  }catch(e){
+    $('err').textContent=e instanceof SyntaxError?'El JSON tiene un error: '+e.message:e.message;
+  }
+}
+const rank=c=>{const i=['suave','picante','intenso'].indexOf(c.toLowerCase());return i<0?3:i};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(){
+  const m=$('mode').value;
+  const p=all.filter(x=>m==='progresivo'||x.c.toLowerCase()===m);
+  return p.length?p:all;
+}
+function fill(){
+  const max=Math.min(pool().length,50),prev=+$('num').value||20;
+  const sizes=[10,20,30,40,50].filter(n=>n<max).concat(max);
+  $('num').replaceChildren(...sizes.map(n=>new Option(n,n)));
+  $('num').value=sizes.includes(prev)?prev:max;
+}
+function reset(){
+  const p=pool(),n=Math.min(+$('num').value,p.length);
+  if($('mode').value==='progresivo'){
+    const levels=[...new Set(p.map(x=>x.c))].sort((a,b)=>rank(a)-rank(b));
+    const groups=levels.map(l=>fresh(p.filter(x=>x.c===l)));
+    const take=groups.map(()=>0);
+    for(let i=0,sum=0;sum<n;i++){const l=i%groups.length;if(take[l]<groups[l].length){take[l]++;sum++}}
+    deck=groups.flatMap((g,i)=>mix(g.slice(0,take[i]))).reverse();
+  }else deck=mix(fresh(p).slice(0,n));
+  turn=0;cur=null;seen=new Set();$('meta').textContent='';$('text').textContent='Pulsad «Sacar carta» para empezar';
+  $('count').textContent=deck.length+' cartas';$('next').disabled=false;
+}
+function next(){
+  const n1=$('p1').value.trim(),n2=$('p2').value.trim();
+  if(!n1||!n2){$('meta').textContent='';$('text').textContent='Escribid los dos nombres para empezar';$(n1?'p2':'p1').focus();return}
+  const card=deck.pop();if(!card)return;
+  cur=card;seen.add(card);used[card.t]=(used[card.t]||0)+1;try{localStorage.setItem('usadas',JSON.stringify(used))}catch(e){}const isSw=$('roles').value==='switch',sw=isSw&&turn++%2;const names={dom:sw?n2:n1,sub:sw?n1:n2};
+  $('meta').textContent=card.c+(isSw?' (ahora manda '+names.dom+')':'');
+  $('text').textContent=card.t.replace(/\{(dom|sub)\}/gi,(m,k)=>names[k.toLowerCase()]);$('text').style.whiteSpace='pre-line';
+  $('count').textContent=deck.length?'Quedan '+deck.length:'Era la última carta';
+  $('next').disabled=!deck.length;
+  const el=$('card');el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');
+}
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text(),true);e.target.value=''};
+$('use').onclick=()=>load($('paste').value,true);
+$('demo').onclick=()=>load("{\"titulo\": \"Dom y sub\", \"Suave\": [\"{sub}, saluda a {dom} como a él le guste.\", \"{sub}, dale a {dom} un masaje en los hombros.\", \"{dom}, elige cómo debe llamarte {sub} durante la partida.\", \"{sub}, mira a {dom} a los ojos sin hablar durante 30 segundos.\", \"{dom}, felicita a {sub} por algo que haga muy bien.\", \"{sub}, sírvele a {dom} algo de beber.\", \"{sub}, pídele permiso a {dom} para darle un beso.\", \"{dom}, pregunta a {sub} qué límites tiene hoy y escúchale.\", \"{sub}, dale a {dom} un beso en la mano.\", \"{dom}, acaricia el pelo de {sub} un minuto.\", \"{sub}, dile a {dom} qué es lo que más te atrae de él.\", \"{dom}, pon tú la canción y saca a bailar a {sub}.\", \"{sub}, descalza a {dom} y masajéale los pies.\", \"{dom}, da a {sub} un abrazo por la espalda.\", \"{sub}, peina a {dom} con los dedos.\", \"{dom}, elige dónde se sienta {sub}.\", \"{sub}, haz tu mejor reverencia ante {dom}.\", \"{dom}, dile a {sub} tres normas para esta partida.\", \"{sub}, dale las gracias a {dom} con un beso en la mejilla.\", \"{dom}, dibuja con el dedo en la espalda de {sub} para que adivine.\", \"{sub}, prepara algo de picar y dáselo a {dom} en la boca.\", \"{dom}, cuenta a {sub} cuándo te pareció más guapo.\", \"{sub}, apoya la cabeza en las piernas de {dom}.\", \"{dom}, haz que {sub} sonría solo con la mirada.\", \"{sub}, pregunta a {dom} qué le apetece esta noche.\"], \"Picante\": [\"{sub}, ponte de rodillas ante {dom} hasta la siguiente carta.\", \"{dom}, besa el cuello de {sub}; él no puede moverse.\", \"{sub}, quítale la camiseta a {dom} despacio.\", \"{dom}, véndale los ojos a {sub} y acarícialo un minuto.\", \"{sub}, manos a la espalda mientras {dom} te besa.\", \"{dom}, ordena a {sub} que se quite una prenda.\", \"{sub}, pide un beso hasta que {dom} te lo conceda.\", \"{dom}, susúrrale a {sub} lo que harás más tarde.\", \"{sub}, besa el cuello de {dom} sin usar las manos.\", \"{dom}, muerde suavemente la oreja de {sub}.\", \"{sub}, siéntate sobre {dom} y míralo de cerca.\", \"{dom}, decide cuánto dura el próximo beso.\", \"{sub}, desabrocha el cinturón de {dom} despacio.\", \"{dom}, recorre la espalda de {sub} con los dedos.\", \"{sub}, quítate la camiseta mientras {dom} mira.\", \"{dom}, ata suavemente las muñecas de {sub} con una prenda suave.\", \"{sub}, da a {dom} un masaje en el pecho.\", \"{dom}, acerca tus labios a los de {sub} sin besarlo.\", \"{sub}, pide permiso antes de tocar a {dom} hasta la siguiente carta.\", \"{dom}, pon a {sub} contra la pared y bésalo.\", \"{sub}, cambia una prenda por otra que elija {dom}.\", \"{dom}, besa los hombros de {sub}.\", \"{sub}, dile al oído a {dom} cómo quieres que te bese.\", \"{dom}, elige una prenda que os quitéis los dos.\", \"{sub}, abraza a {dom} por detrás y bésale la nuca.\"], \"Intenso\": [\"{sub}, haz un baile sensual para {dom}.\", \"{dom}, sujeta las muñecas de {sub} y bésalo durante un minuto.\", \"{sub}, quédate en ropa interior hasta que {dom} diga.\", \"{dom}, provoca a {sub} un minuto sin dejar que te toque.\", \"{sub}, recorre con besos el cuerpo de {dom} donde él indique.\", \"{dom}, elige una postura para {sub} y que la mantenga 30 segundos.\", \"{sub}, cuéntale a {dom} una fantasía al oído.\", \"{dom}, premia a {sub} como tú decidas, dentro de lo acordado.\", \"{sub}, quítale el pantalón a {dom}.\", \"{dom}, recorre con besos el torso de {sub}.\", \"{sub}, masajea los muslos de {dom} un minuto.\", \"{dom}, venda los ojos a {sub} y sorpréndelo con caricias.\", \"{sub}, haz un striptease para {dom}.\", \"{dom}, decide qué prenda pierde {sub}.\", \"{sub}, ponte de rodillas y pide a {dom} tu próxima orden.\", \"{dom}, ata suavemente las manos de {sub} y bésalo despacio.\", \"{sub}, ofrece a {dom} un masaje completo.\", \"{dom}, prohíbe a {sub} moverse durante un minuto de besos.\", \"{sub}, besa a {dom} desde el cuello hasta el ombligo.\", \"{dom}, túmbate sobre {sub} y susúrrale lo que te gusta.\", \"{sub}, elige el juguete o accesorio que quieres que use {dom}.\", \"{dom}, haz esperar a {sub}: acércate y para tres veces.\", \"{sub}, quédate como {dom} te coloque hasta la siguiente carta.\", \"{dom}, dale a {sub} un azote suave, solo si él dice sí.\", \"{sub}, pide a {dom} lo que más deseas ahora.\"]}",false);
+$('roles').onchange=()=>{
+  const isSw=$('roles').value==='switch';
+  [['1','Dom'],['2','Sub']].forEach(([i,r])=>{$('l'+i).textContent=isSw?'Chico '+i:r;$('p'+i).placeholder='Nombre';$('p'+i).setAttribute('aria-label',isSw?'Nombre del chico '+i:'Nombre del '+r.toLowerCase())});
+  reset();
+};
+$('next').onclick=next;$('start').onclick=()=>{
+  if(!$('p1').value.trim()||!$('p2').value.trim()){$('warn').textContent='Escribid los dos nombres para empezar.';return}
+  $('warn').textContent='';reset();$('game').classList.add('on');next();scrollTo(0,0);
+};
+$('pass').onclick=()=>{
+  if(!cur)return;
+  const spare=fresh(pool().filter(x=>x.c===cur.c&&!seen.has(x)&&!deck.includes(x)))[0];
+  if(!spare&&!deck.length){$('count').textContent='No quedan cartas para cambiar esta';return}
+  if(spare)deck.push(spare);else deck.unshift(cur);
+  if($('roles').value==='switch')turn--;
+  next();
+};
+$('back').onclick=()=>$('game').classList.remove('on');$('num').onchange=reset;$('mode').onchange=()=>{fill();reset()};
+$('change').onclick=()=>{$('game').hidden=true;$('load').hidden=false;try{localStorage.removeItem('mazo')}catch(e){}};
+for(const id of ['p1','p2']){try{$(id).value=localStorage.getItem(id)||''}catch(e){}$(id).oninput=()=>{try{localStorage.setItem(id,$(id).value)}catch(e){}}}
+try{const s=localStorage.getItem('mazo');if(s)load(s,false)}catch(e){}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
