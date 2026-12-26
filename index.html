@@ -4,105 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Para dos</title>
-<meta name="claude:search" content="Juegos de retos para parejas: retos, ruleta y UNO con retos, también en dos móviles. Permite cargar retos propios en JSON. Diseño oscuro en blanco y negro con aspecto de app.">
+<meta name="claude:search" content="Juegos de retos para parejas: retos y ruleta. Permite cargar retos propios en JSON. Diseño oscuro en blanco y negro con aspecto de app.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Para dos">
 <style>
-:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{box-sizing:border-box;color-scheme:dark;--hot:#fff;--panel:#161616;--line:#303030;--mute:#98989d;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#000}
 *{box-sizing:inherit;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#000;color:#f5f5f7}
-body{font:15px/1.35 -apple-system,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
-main{height:100%;max-width:420px;margin:auto}
-section{display:none;height:100%;flex-direction:column;gap:12px;padding:14px 18px;overflow-y:auto}
+html,body{height:100%;color:#f5f5f7}
+html{background:#000}
+body{font:15px/1.4 -apple-system,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;background:radial-gradient(120% 60% at 50% -10%,#222 0%,#0c0c0c 45%,#000 75%)}
+main{height:100%;max-width:440px;margin:auto}
+section{display:none;height:100%;flex-direction:column;gap:14px;padding:18px 20px;overflow-y:auto}
 section.on{display:flex}
 section>*{flex-shrink:0}
-h1{font-size:32px;letter-spacing:-.04em;line-height:1.05}
-h2{font-size:17px;flex:1;text-align:center;margin-right:40px}
-small,.k{color:#8e8e93}
-.k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:-6px}
-button,.btn{font:600 15px -apple-system,system-ui,sans-serif;color:inherit;background:#1c1c1e;border:0;border-radius:16px;min-height:44px;padding:8px 14px;cursor:pointer;transition:transform .15s,background .2s}
-button:active,.btn:active{transform:scale(.95)}
+h1{font-size:52px;letter-spacing:-.05em;line-height:1;font-weight:800;background:linear-gradient(100deg,#fff 45%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+h2{font-size:18px;flex:1;text-align:center;margin-right:44px}
+small{color:var(--mute)}
+.k{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);font-weight:700;margin-bottom:-6px}
+button,.btn{font:600 15px -apple-system,system-ui,sans-serif;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;min-height:48px;padding:10px 16px;cursor:pointer;transition:transform .15s,background .2s,opacity .2s}
+button:active,.btn:active{transform:scale(.96)}
+button:focus-visible,.btn:focus-within{outline:2px solid #c7c7cc;outline-offset:2px}
 button:disabled{opacity:.35}
-.main{background:#fff;color:#000;min-height:52px;font-size:17px}
+.main{background:var(--hot);color:#000;border:0;min-height:58px;font-size:17px;font-weight:700;box-shadow:0 10px 30px -12px #fff6}
 .bar{display:flex;align-items:center}
-.ic{width:40px;height:40px;min-height:0;border-radius:50%;padding:0;font-size:22px}
-.group{background:#1c1c1e;border-radius:18px;padding:0 16px}
-.group label{display:flex;align-items:center;gap:12px;min-height:46px}
-.group label+label{border-top:1px solid #38383a}
-.group b{width:62px}
-input{flex:1;min-width:0;background:none;border:0;color:#fff;font-size:16px;text-align:right;outline:0}
-#tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1 0 auto;max-height:340px}
-#tiles button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;min-height:112px;padding:14px;border-radius:22px;background:linear-gradient(150deg,#232326,#111113);border:1px solid #2c2c2e}
-#tiles i{font-style:normal;font-size:34px;line-height:1}
-#tiles small{display:block;font-weight:400;font-size:12px}
-#tiles button:first-child{background:#fff;color:#000}
-.seg{display:flex;gap:2px;background:#1c1c1e;border-radius:14px;padding:3px}
-.seg button{flex:1;min-height:38px;padding:4px 2px;border-radius:11px;font-size:13px;background:none}
-.seg button.sel{background:#fff;color:#000}
+.ic{width:44px;height:44px;min-height:0;border-radius:50%;padding:0 0 3px;font-size:26px;line-height:1}
+.hero{text-align:center;padding:14px 0 4px}
+.hero p{color:var(--mute);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.names label{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 10px 10px}
+.names label:focus-within{border-color:#fff}
+.names b{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c7c7cc}
+input{width:100%;min-width:0;background:none;border:0;color:#fff;font:700 19px -apple-system,system-ui,sans-serif;text-align:center;outline:0;padding:4px 0}
+input::placeholder{color:#636366;font-weight:500}
+#tiles{display:flex;flex-direction:column;gap:12px}
+#tiles button{position:relative;display:flex;align-items:center;gap:18px;text-align:left;min-height:112px;padding:18px 20px;border-radius:28px;border:0;overflow:hidden}
+#tiles button::after{content:"›";margin-left:auto;font-size:30px;font-weight:300;opacity:.8}
+#tiles button:nth-child(1){background:#f5f5f7;color:#000;box-shadow:0 14px 34px -18px #fff8}
+#tiles button:nth-child(2){background:linear-gradient(150deg,#2a2a2a,#111);border:1px solid #3a3a3a}
+#tiles svg{width:60px;height:60px;flex:none}
+#tiles span{font-size:24px;font-weight:800;letter-spacing:-.02em}
+#tiles small{display:block;font-weight:500;font-size:13px;color:inherit;opacity:.65;letter-spacing:0}
+#open{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#open span{color:var(--mute);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.safe{text-align:center;font-size:13px;color:var(--mute);margin-top:auto}
+#warn{color:#c7c7cc;text-align:center}
+#warn:empty,#err:empty{display:none}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px}
+.seg button{flex:1;min-height:46px;padding:4px 2px;border:0;border-radius:14px;font-size:13px;background:none;color:var(--mute)}
+.seg button.sel{background:#f5f5f7;color:#000}
+#mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#mode button{min-height:56px;font-size:15px;background:#232323;color:#fff}
+#mode button.sel{background:var(--hot);color:#000}
 .grow{flex:1 1 0!important;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
-#stack{position:relative;width:100%;max-width:290px;flex:1;min-height:0}
-#card{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:safe center;gap:14px;padding:26px 22px;border-radius:28px;background:#1c1c1e;border:1px solid #38383a;color:#fff;overflow-y:auto}
-#meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8e8e93;font-weight:700}
-#text{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
-.row{display:flex;gap:8px;width:100%}
+#stack{position:relative;width:100%;max-width:330px;flex:1;min-height:0;margin-bottom:12px}
+#stack::before,#stack::after{content:"";position:absolute;inset:0;border-radius:32px;background:#141414;border:1px solid var(--line)}
+#stack::before{transform:translateY(8px) scale(.95)}
+#stack::after{transform:translateY(16px) scale(.9);z-index:-1}
+#stack[data-left="1"]::after,#stack[data-left="0"]::before,#stack[data-left="0"]::after{display:none}
+#card{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:30px 24px;border-radius:32px;border:1px solid #ffffff2a;overflow-y:auto;background:linear-gradient(160deg,#2a2a2a,#121212)}
+#card[data-l="0"]{background:linear-gradient(160deg,#2c2c2e,#161618)}
+#card[data-l="1"]{background:linear-gradient(160deg,#5a5a5e,#222224)}
+#card[data-l="2"]{background:#f5f5f7;color:#000}#card[data-l="2"] #meta{background:#000;color:#fff}
+#meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;align-self:center;padding:6px 14px;border-radius:99px;background:#ffffff1f}
+#text{font-size:27px;font-weight:750;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.row{display:flex;gap:10px;width:100%}
 .row>*{flex:1}
-progress{width:100%;height:4px;appearance:none;-webkit-appearance:none;border:0;background:#2c2c2e}
-progress::-webkit-progress-bar{background:#2c2c2e}
-progress::-webkit-progress-value{background:#fff;transition:width .4s}
-#clock{font-variant-numeric:tabular-nums}
-#wheelbox{position:relative;width:min(55vw,24dvh);flex-shrink:0;aspect-ratio:1}
-#wheel{width:100%;height:100%;border-radius:50%;border:6px solid #fff;background:repeating-conic-gradient(#fff 0 60deg,#1c1c1e 60deg 120deg);transition:transform 3s cubic-bezier(.15,.8,.2,1)}
-#wheelbox::before{content:"▼";position:absolute;left:0;top:-18px;width:100%;text-align:center;z-index:1;font-size:22px;text-shadow:0 0 6px #000}
-.result{font-size:19px;font-weight:700;min-height:4em}
-#wheel span{position:absolute;inset:0;text-align:center;padding-top:8%;font-weight:800;font-size:18px;color:#000}
-#wheel span:nth-child(even){color:#fff}
-[data-g=ruleta]{gap:8px!important}
-[data-g=ruleta] .row,[data-g=ruleta] .result{flex-shrink:0}
-#spun{font-size:16px;min-height:1.4em}
-#opts{flex:1;min-height:0;overflow-y:auto;width:100%;padding:0;list-style-position:inside;text-align:left;font-size:12px;color:#aeaeb2}
-#opts li{padding:3px 8px;border-radius:8px}#opts li.sel{background:#fff;color:#000;font-weight:700}
-textarea{width:100%;height:96px;background:#1c1c1e;color:#fff;border:0;border-radius:16px;padding:12px;font:13px monospace}
-pre{background:#1c1c1e;border-radius:16px;padding:12px;font-size:11px;overflow-x:auto;-webkit-user-select:text;user-select:text}
+#next,#clock,#pass{width:100%;flex-shrink:0}
+progress{width:100%;height:6px;flex-shrink:0;appearance:none;-webkit-appearance:none;border:0;border-radius:6px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--hot);transition:width .4s}
+progress::-moz-progress-bar{background:#fff}
+#pass{background:none;border:0;color:var(--mute);min-height:40px}
+#clock{min-height:60px;font-size:19px;font-weight:800;border:2px solid #fff;background:none;font-variant-numeric:tabular-nums}
+[data-g=ruleta]{gap:10px!important}
+[data-g=ruleta] .row,[data-g=ruleta] .result,#wheelbox{flex-shrink:0}
+#wheelbox{position:relative;width:min(68vw,30dvh,290px);aspect-ratio:1;margin-top:14px}
+#wheel{width:100%;height:100%;border-radius:50%;border:7px solid #f5f5f7;box-shadow:0 0 50px -12px #fff7;transition:transform 3s cubic-bezier(.15,.8,.2,1)}
+#wheelbox::before{content:"▼";position:absolute;left:0;top:-20px;width:100%;text-align:center;z-index:1;font-size:26px;text-shadow:0 2px 8px #000}
+#wheelbox::after{content:"";position:absolute;inset:42%;border-radius:50%;background:#f5f5f7;border:4px solid #000}
+#wheel span{position:absolute;inset:0;text-align:center;padding-top:7%;font-weight:800;font-size:20px;color:#fff}#wheel span:nth-child(3n+1){color:#000}
+.result{font-size:19px;font-weight:800;min-height:1.4em}
+#opts{flex:1;min-height:40px;overflow-y:auto;width:100%;padding:0;list-style-position:inside;text-align:left;font-size:13px;color:#b4b4b8}
+#opts li{padding:7px 12px;border-radius:12px}
+#opts li.sel{background:#f5f5f7;color:#000;font-weight:700;font-size:17px}
+#timer{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 40%,#222,#000 70%);text-align:center}
+#timer>*{flex-shrink:0;width:100%;max-width:360px}
+#ttext{font-size:17px;font-weight:600;color:#e5e5ea;max-height:22dvh;overflow-y:auto}
+#dial{position:relative;width:min(88vw,360px,48dvh)!important;aspect-ratio:1;display:grid;place-items:center}
+#dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#dial circle{fill:none;stroke-width:5;stroke:#ffffff17}
+#dial #arc{stroke:#fff;stroke-linecap:round;stroke-dasharray:100}
+#tnum{position:relative;font-size:min(34vw,140px,20dvh);font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1}
+#timer.min #tnum{font-size:min(27vw,112px,16dvh)}
+#timer.done{background:#fff;color:#000}#timer.done #ttext{color:#000}#timer.done .main{background:#000;color:#fff}#timer.done button:not(.main){background:#e5e5ea;border-color:#e5e5ea}
+#timer.done #tnum{font-size:min(15vw,60px)}
+textarea{width:100%;height:96px;background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;font:13px monospace}
+pre{background:var(--panel);border-radius:18px;padding:14px;font-size:11px;overflow-x:auto;-webkit-user-select:text;user-select:text}
 .btn{display:grid;place-items:center}
 input[type=file]{position:absolute;opacity:0;width:1px}
-#tiles button:nth-child(3){grid-column:1/-1}
-#uno{gap:8px}
-#opp{display:flex;justify-content:center;min-height:34px}
-#opp i{width:22px;height:34px;margin-left:-9px;border-radius:5px;background:#2c2c2e;border:1px solid #8e8e93}
-#opp i:first-child{margin-left:0}
-#heat{display:flex;gap:4px;align-items:center}
-#heat i{flex:1;height:6px;border-radius:3px;background:#2c2c2e}
-#heat i.on{background:#ff453a}
-#heatname{text-align:center;font-size:12px;color:#8e8e93}
-#table{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-#piles{display:flex;gap:18px}
-.uc{width:58px;height:86px;flex:none;padding:2px;border-radius:12px;border:3px solid #fff;font-size:24px;font-weight:800;color:#fff;background:#2c2c2e;display:grid;place-items:center}
-.uc.c0{background:#d70015}.uc.c1{background:#ffd60a;color:#000}.uc.c2{background:#1f8a3b}.uc.c3{background:#0060df}
-.uc.c4{background:conic-gradient(#d70015 25%,#ffd60a 0 50%,#1f8a3b 0 75%,#0060df 0);text-shadow:0 0 4px #000,0 0 4px #000}
-#top,#drawbtn{width:86px;height:128px;font-size:34px;opacity:1}
-#drawbtn{font-size:15px}
-#hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px 0}
-#hand .uc:disabled{opacity:.4}
-#turn{font-size:18px;font-weight:700}
-.veil{position:fixed;inset:0;z-index:5;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 22px 24px;overflow-y:auto;text-align:center}
-.veil>*{width:100%;max-width:340px;flex-shrink:0}
-#chbox{background:#1c1c1e;border:1px solid #38383a;border-radius:28px;padding:28px 22px}
-#chcat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8e8e93;font-weight:700;margin-bottom:12px}
-#chtext{font-size:23px;font-weight:700;line-height:1.25}
-#colors .uc{width:100%;height:72px}
-#code{font:800 44px ui-monospace,monospace;letter-spacing:.14em;text-align:center}
-#join{display:flex;gap:8px}
-#join input{background:#1c1c1e;border-radius:16px;text-align:center;text-transform:uppercase;font-size:20px;letter-spacing:.14em;min-height:52px;-webkit-user-select:text;user-select:text}
 [hidden]{display:none!important}
+#quick button{padding:10px 4px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+@media(max-height:640px){#text{font-size:22px}#card{padding:18px;gap:10px}#pass{min-height:36px;padding:4px}}
 @media(prefers-reduced-motion:no-preference){
 section.on{animation:in .4s cubic-bezier(.2,.8,.2,1)}
-#tiles button{animation:up .5s both}#tiles button:nth-child(2){animation-delay:.06s}#tiles button:nth-child(3){animation-delay:.12s}
+#tiles button{animation:up .5s both}#tiles button:nth-child(2){animation-delay:.08s}
 .pop{animation:deal .55s cubic-bezier(.2,.9,.3,1.25)}
-#tiles i{animation:float 4s ease-in-out infinite}}
+#timer{animation:fade .25s}
+#timer.done #dial{animation:beat .8s infinite}}
 @keyframes in{from{opacity:0;transform:translateX(30px)}}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
 @keyframes deal{from{opacity:0;transform:perspective(900px) translateX(60px) rotateY(70deg) rotate(8deg)}}
-@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes beat{50%{transform:scale(1.07)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -110,12 +123,15 @@ section.on{animation:in .4s cubic-bezier(.2,.8,.2,1)}
 <body>
 <main>
 <section id="home" class="on">
-<div><small>Juegos en pareja</small><h1>Para dos</h1></div>
-<div class="group"><label><b>Dirige</b><input id="p1" placeholder="Nombre de quien manda"></label><label><b>Cumple</b><input id="p2" placeholder="Nombre de quien sigue"></label></div>
+<div class="hero"><p>Juegos en pareja</p><h1>Para dos</h1></div>
+<div class="names"><label><b>Dirige</b><input id="p1" placeholder="Nombre" maxlength="20" autocomplete="off"></label><label><b>Cumple</b><input id="p2" placeholder="Nombre" maxlength="20" autocomplete="off"></label></div>
+<p id="warn" role="alert"></p>
+<p class="k">Reto rápido</p>
+<div class="row" id="quick"></div>
 <p class="k">Elegid un juego</p>
 <div id="tiles"></div>
-<p id="warn" role="alert"></p>
-<button id="open">Retos: <span id="name"></span></button>
+<button id="open">Vuestros retos <span><span id="name"></span> ›</span></button>
+<p class="safe">Acordad los límites. Si alguien dice «rojo», se para.</p>
 </section>
 <section id="setup">
 <div class="bar"><button class="ic" data-go="home" aria-label="Volver">‹</button><h2 id="stitle"></h2></div>
@@ -138,34 +154,9 @@ section.on{animation:in .4s cubic-bezier(.2,.8,.2,1)}
 <div class="grow" data-g="ruleta"><div id="wheelbox"><div id="wheel"></div></div><p id="spun" class="result" aria-live="polite"></p><ol id="opts"></ol><div class="row"><button class="main" id="spin">Girar</button><button id="other">Otros retos</button></div></div>
 <button id="clock" hidden></button>
 </section>
-<section id="lobby">
-<div class="bar"><button class="ic" id="lback" aria-label="Volver">‹</button><h2>UNO con retos</h2></div>
-<p class="k">Roles en los retos</p><div class="seg" id="uroles"></div>
-<p class="k">Tono</p><div class="seg" id="umode"></div>
-<p class="k" id="pacek">Ritmo de subida</p><div class="seg" id="pace"></div>
-<small>Cada vez que alguien roba, cumple un reto. Cuantas más cartas se roban, más sube el tono.</small>
-<p class="k">Un solo móvil</p>
-<button class="main" id="local">Jugar pasando el móvil</button>
-<p class="k">Dos móviles</p>
-<button id="host">Crear partida y obtener código</button>
-<div id="hostbox" hidden><p id="code"></p><button id="share" style="width:100%">Enviar enlace</button></div>
-<div id="join"><input id="joincode" maxlength="5" placeholder="CÓDIGO" aria-label="Código de partida" autocomplete="off" autocapitalize="characters"><button id="joinbtn">Unirme</button></div>
-<p id="net" role="status"></p>
-<small style="text-align:center">Acordad los límites. Si alguien dice «rojo», se para.</small>
-</section>
-<section id="uno">
-<div class="bar"><button class="ic" id="uquit" aria-label="Salir">‹</button><h2 id="oppname"></h2></div>
-<div id="opp"></div>
-<div id="heat"></div><p id="heatname"></p>
-<div id="table"><div id="piles"><button class="uc" id="drawbtn">Robar</button><div class="uc" id="top"></div></div><p id="colorname"></p><p id="turn" aria-live="polite"></p><small id="umsg"></small></div>
-<div class="row"><button id="call">¡UNO!</button><button id="catch">¡Pillado!</button><button id="skipdraw">Pasar turno</button></div>
-<small id="me"></small>
-<div id="hand"></div>
-<button class="main" id="again" hidden>Revancha (el tono se mantiene)</button>
-</section>
 <section id="deck">
 <div class="bar"><button class="ic" data-go="home" aria-label="Volver">‹</button><h2>Vuestros retos</h2></div>
-<small>El mismo archivo JSON sirve para todos los juegos. En dos móviles se usan los retos de quien crea la partida.</small>
+<small>El mismo archivo JSON sirve para todos los juegos.</small>
 <label class="btn main">Elegir archivo<input type="file" id="file" accept=".json,application/json"></label>
 <textarea id="paste" aria-label="Contenido JSON" placeholder="O pegad aquí el JSON"></textarea>
 <button id="use">Usar texto pegado</button>
@@ -177,15 +168,12 @@ section.on{animation:in .4s cubic-bezier(.2,.8,.2,1)}
  "intenso":["{sub}, masajea a {dom}"]}</pre>
 </section>
 </main>
-<div class="veil" id="challenge" hidden><div id="chbox"><p id="chcat"></p><p id="chtext" aria-live="polite"></p></div><button id="chclock"></button><button class="main" id="chdone">Hecho</button><button id="chswap">Cambiar reto</button></div>
-<div class="veil" id="picker" hidden><p>Elige color</p><div class="row" id="colors"></div><button id="cancel">Cancelar</button></div>
-<div class="veil" id="curtain" hidden><h1 id="curtitle"></h1><small>Que la otra persona no mire.</small><button class="main" id="reveal">Ver mis cartas</button></div>
-<div class="veil" id="wait" hidden><p id="waittext" role="status"></p><button id="leave">Salir</button></div>
+<div id="timer" role="dialog" aria-label="Temporizador" hidden><p id="ttext"></p><div id="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle id="arc" cx="50" cy="50" r="46" pathLength="100"/></svg><b id="tnum"></b></div><button class="main" id="tpause">Pausar</button><button id="tclose">Cerrar</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const INCLUDED="{\"titulo\": \"Nuestros retos\", \"Suave\": [\"{sub}, saluda a {dom} como a él le guste.\", \"{sub}, dale a {dom} un masaje en los hombros.\", \"{dom}, elige cómo debe llamarte {sub} durante la partida.\", \"{sub}, mira a {dom} a los ojos sin hablar durante 30 segundos.\", \"{dom}, felicita a {sub} por algo que haga muy bien.\", \"{sub}, sírvele a {dom} algo de beber.\", \"{sub}, pídele permiso a {dom} para darle un beso.\", \"{dom}, pregunta a {sub} qué límites tiene hoy y escúchale.\", \"{sub}, dale a {dom} un beso en la mano.\", \"{dom}, acaricia el pelo de {sub} un minuto.\", \"{sub}, dile a {dom} qué es lo que más te atrae de él.\", \"{dom}, pon tú la canción y saca a bailar a {sub}.\", \"{sub}, descalza a {dom} y masajéale los pies.\", \"{dom}, da a {sub} un abrazo por la espalda.\", \"{sub}, peina a {dom} con los dedos.\", \"{dom}, elige dónde se sienta {sub}.\", \"{sub}, haz tu mejor reverencia ante {dom}.\", \"{dom}, dile a {sub} tres normas para esta partida.\", \"{sub}, dale las gracias a {dom} con un beso en la mejilla.\", \"{dom}, dibuja con el dedo en la espalda de {sub} para que adivine.\", \"{sub}, prepara algo de picar y dáselo a {dom} en la boca.\", \"{dom}, cuenta a {sub} cuándo te pareció más guapo.\", \"{sub}, apoya la cabeza en las piernas de {dom}.\", \"{dom}, haz que {sub} sonría solo con la mirada.\", \"{sub}, pregunta a {dom} qué le apetece esta noche.\"], \"Picante\": [\"{sub}, ponte de rodillas ante {dom} hasta el siguiente reto.\", \"{dom}, besa el cuello de {sub}; él no puede moverse.\", \"{sub}, quítale la camiseta a {dom} despacio.\", \"{dom}, véndale los ojos a {sub} y acarícialo un minuto.\", \"{sub}, manos a la espalda mientras {dom} te besa.\", \"{dom}, ordena a {sub} que se quite una prenda.\", \"{sub}, pide un beso hasta que {dom} te lo conceda.\", \"{dom}, susúrrale a {sub} lo que harás más tarde.\", \"{sub}, besa el cuello de {dom} sin usar las manos.\", \"{dom}, muerde suavemente la oreja de {sub}.\", \"{sub}, siéntate sobre {dom} y míralo de cerca.\", \"{dom}, decide cuánto dura el próximo beso.\", \"{sub}, desabrocha el cinturón de {dom} despacio.\", \"{dom}, recorre la espalda de {sub} con los dedos.\", \"{sub}, quítate la camiseta mientras {dom} mira.\", \"{dom}, ata suavemente las muñecas de {sub} con una prenda suave.\", \"{sub}, da a {dom} un masaje en el pecho.\", \"{dom}, acerca tus labios a los de {sub} sin besarlo.\", \"{sub}, pide permiso antes de tocar a {dom} hasta el siguiente reto.\", \"{dom}, pon a {sub} contra la pared y bésalo.\", \"{sub}, cambia una prenda por otra que elija {dom}.\", \"{dom}, besa los hombros de {sub}.\", \"{sub}, dile al oído a {dom} cómo quieres que te bese.\", \"{dom}, elige una prenda que os quitéis los dos.\", \"{sub}, abraza a {dom} por detrás y bésale la nuca.\"], \"Intenso\": [\"{sub}, haz un baile sensual para {dom}.\", \"{dom}, sujeta las muñecas de {sub} y bésalo durante un minuto.\", \"{sub}, quédate en ropa interior hasta que {dom} diga.\", \"{dom}, provoca a {sub} un minuto sin dejar que te toque.\", \"{sub}, recorre con besos el cuerpo de {dom} donde él indique.\", \"{dom}, elige una postura para {sub} y que la mantenga 30 segundos.\", \"{sub}, cuéntale a {dom} una fantasía al oído.\", \"{dom}, premia a {sub} como tú decidas, dentro de lo acordado.\", \"{sub}, quítale el pantalón a {dom}.\", \"{dom}, recorre con besos el torso de {sub}.\", \"{sub}, masajea los muslos de {dom} un minuto.\", \"{dom}, venda los ojos a {sub} y sorpréndelo con caricias.\", \"{sub}, haz un striptease para {dom}.\", \"{dom}, decide qué prenda pierde {sub}.\", \"{sub}, ponte de rodillas y pide a {dom} tu próxima orden.\", \"{dom}, ata suavemente las manos de {sub} y bésalo despacio.\", \"{sub}, ofrece a {dom} un masaje completo.\", \"{dom}, prohíbe a {sub} moverse durante un minuto de besos.\", \"{sub}, besa a {dom} desde el cuello hasta el ombligo.\", \"{dom}, túmbate sobre {sub} y susúrrale lo que te gusta.\", \"{sub}, elige el juguete o accesorio que quieres que use {dom}.\", \"{dom}, haz esperar a {sub}: acércate y para tres veces.\", \"{sub}, quédate como {dom} te coloque hasta el siguiente reto.\", \"{dom}, dale a {sub} un azote suave, solo si él dice sí.\", \"{sub}, pide a {dom} lo que más deseas ahora.\"]}";
-const GAMES={cartas:['▶','Retos','Uno detrás de otro'],ruleta:['◎','Ruleta','Que decida la suerte'],uno:['▮▮','UNO','Quien roba, cumple. En uno o dos móviles']};
+const GAMES={cartas:['<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="14" width="28" height="38" rx="6" transform="rotate(-12 24 33)" opacity=".5"/><rect x="22" y="9" width="28" height="39" rx="6" transform="rotate(9 36 28)" fill="none"/><path d="M35 37c-12-8-6-18 0-12 7-5 12 5 0 12z" fill="currentColor" stroke="none"/></svg>','Retos','Uno detrás de otro'],ruleta:['<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="30" cy="33" r="22"/><path d="M30 11v44M11 22l38 22M49 22L11 44" opacity=".7"/><circle cx="30" cy="33" r="5" fill="currentColor"/><path d="M24 3h12l-6 10z" fill="currentColor" stroke="none"/></svg>','Ruleta','Que decida la suerte']};
 let all=[],deck=[],cur=null,seen=new Set(),used={},game='cartas',turn=0,secs=0,timer,spinT,angle=0;
 try{used=JSON.parse(store('usadas'))||{}}catch(e){}
 const rnd=a=>a[Math.random()*a.length|0];
@@ -199,7 +187,39 @@ function seg(id,opts,v){
   const box=$(id);box.dataset.v=v;
   box.replaceChildren(...opts.map(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.className=String(k)===String(v)?'sel':'';b.onclick=()=>{seg(id,opts,k);if(id==='mode')counts()};return b}));
 }
+let flip=false,level='';
 function pool(){const m=val('mode'),p=all.filter(x=>m==='progresivo'||x.c.toLowerCase()===m);return p.length?p:all}
+const levels=()=>[...new Set(all.map(x=>x.c))].sort((a,b)=>rank(a)-rank(b));
+function home(){
+  $('quick').replaceChildren(...levels().slice(0,3).map(l=>{const b=document.createElement('button');b.textContent=l||'Reto';b.onclick=()=>quick(l);return b}));
+}
+function names(){
+  const a=$('p1').value.trim(),b=$('p2').value.trim();
+  if(a&&b){$('warn').textContent='';return true}
+  $('warn').textContent='Escribid primero los dos nombres.';$(a?'p2':'p1').focus();return false;
+}
+// Reto suelto, para combinar con un juego de mesa
+function quickText(){
+  const n=[$('p1').value.trim(),$('p2').value.trim()];
+  $('text').textContent=cur.t.replace(/\{(dom|sub)\}/gi,(m,k)=>n[(k.toLowerCase()==='sub')^flip?1:0]);
+}
+function another(){
+  const p=all.filter(x=>x.c===level),o=p.filter(x=>x!==cur);
+  cur=fresh(o.length?o:p)[0];mark(cur);
+  $('meta').textContent=cur.c;$('card').dataset.l=rank(cur.c);$('stack').dataset.left=0;
+  quickText();offer(detect(cur.t));anim($('card'));
+}
+function layout(q){
+  $('prog').hidden=$('count').hidden=q;
+  $('next').textContent=q?'Otro reto':'Siguiente reto';$('next').disabled=false;
+  $('pass').textContent=q?'Cambiar quién cumple':'Pasar';
+}
+function quick(l){
+  if(!names())return;
+  game='rapido';level=l;flip=false;cur=null;go('play');$('ptitle').textContent='Reto rápido';
+  document.querySelectorAll('[data-g]').forEach(e=>e.hidden=e.dataset.g!=='cartas');
+  layout(true);another();
+}
 function counts(){
   const max=Math.min(pool().length,50),o=[10,20,30].filter(n=>n<max).concat(max),prev=+val('num')||20;
   seg('num',o.map(n=>[n,n]),o.includes(prev)?prev:max);
@@ -219,15 +239,46 @@ function load(raw){
   all=out;
   $('name').textContent=String(data.titulo||data.title||'personalizado');
 }
-function go(id){clearInterval(timer);clearTimeout(spinT);$('spin').disabled=$('other').disabled=false;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))}
+function go(id){if(id==='home'||id==='deck')home();stopTimer();clearTimeout(spinT);$('spin').disabled=$('other').disabled=false;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))}
 function fill(t){
   const sw=val('roles')==='switch'&&turn++%2,n=[$('p1').value.trim(),$('p2').value.trim()];
   return t.replace(/\{(dom|sub)\}/gi,(m,k)=>n[(k.toLowerCase()==='sub')^sw?1:0]);
 }
 function offer(sec){
-  clearInterval(timer);secs=sec;const b=$('clock');b.hidden=!sec;if(!sec)return;
-  b.textContent='⏱ Empezar '+sec+' s';
+  stopTimer();secs=sec;const b=$('clock');b.hidden=!sec;if(!sec)return;
+  b.textContent='⏱\uFE0E Empezar '+sec+' s';
 }
+let left=0,end=0,lock=null;
+function paint(){
+  const s=Math.ceil(left/1000),done=left<=0;
+  $('tnum').textContent=done?'¡Tiempo!':s<60?s:(s/60|0)+':'+String(s%60).padStart(2,'0');
+  $('arc').style.strokeDashoffset=100-100*Math.max(0,left)/(secs*1000);
+  $('arc').style.opacity=done?0:1;
+  $('timer').className=done?'done':s>=60?'min':'';
+}
+function halt(){clearInterval(timer);timer=null;if(lock){lock.release().catch(()=>{});lock=null}}
+let audio=null;
+// El audio solo se puede activar tras un toque: run() siempre viene de uno
+function arm(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}
+function ring(){
+  if(!audio)return;
+  [0,.25,.5,1,1.25,1.5].forEach((t,i)=>{
+    const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+t;
+    o.frequency.value=i%3===2?1320:880;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.5,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+.2);
+    o.connect(g).connect(audio.destination);o.start(at);o.stop(at+.22);
+  });
+}
+function run(){
+  arm();halt();end=Date.now()+left;$('tpause').textContent='Pausar';
+  // evita que se apague la pantalla mientras corre el tiempo
+  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(timer)lock=l;else l.release()}).catch(()=>{});
+  timer=setInterval(()=>{
+    left=end-Date.now();paint();
+    if(left<=0){halt();$('tpause').textContent='Repetir';ring();if(navigator.vibrate)navigator.vibrate([300,150,300])}
+  },100);
+  paint();
+}
+function stopTimer(){halt();$('timer').hidden=true}
 function detect(t){
   const m=t.match(/(\d+)\s*segundos/i);if(m)return +m[1];
   if(/dos minutos/i.test(t))return 120;
@@ -235,7 +286,7 @@ function detect(t){
 }
 function show(c){
   cur=c;seen.add(c);mark(c);
-  $('meta').textContent=c.c;$('text').textContent=fill(c.t);offer(detect(c.t));
+  $('meta').textContent=c.c;$('card').dataset.l=rank(c.c);$('text').textContent=fill(c.t);offer(detect(c.t));
   $('stack').dataset.left=Math.min(deck.length,2);
   $('prog').value=$('prog').max-deck.length;
   $('count').textContent=deck.length?'Quedan '+deck.length:'Era el último reto';
@@ -256,11 +307,13 @@ function wheel(){
   offer(0);
   labels=choose().map(c=>({c,t:fill(c.t)}));$('spun').textContent='';
   const step=360/labels.length;
-  $('wheel').style.background='repeating-conic-gradient(#fff 0 '+step+'deg,#1c1c1e '+step+'deg '+step*2+'deg)';
+  const hues=['#f5f5f7','#1c1c1e','#8e8e93','#f5f5f7','#1c1c1e','#8e8e93'];
+  $('wheel').style.background='conic-gradient('+labels.map((x,i)=>hues[i%6]+' '+step*i+'deg '+step*(i+1)+'deg').join()+')';
   $('wheel').replaceChildren(...labels.map((x,i)=>{const n=document.createElement('span');n.textContent=i+1;n.style.transform='rotate('+(step*i+step/2)+'deg)';return n}));
   $('opts').replaceChildren(...labels.map(x=>{const li=document.createElement('li');li.textContent=x.t;return li}));
 }
 function start(){
+  layout(false);
   go('play');offer(0);turn=0;seen=new Set();$('ptitle').textContent=GAMES[game][1];
   document.querySelectorAll('[data-g]').forEach(e=>e.hidden=e.dataset.g!==game);
   if(game==='cartas'){
@@ -276,23 +329,23 @@ function start(){
   if(game==='ruleta')wheel();
 }
 function pick(g){
-  if(g==='uno'){$('warn').textContent='';go('lobby');return}
   const a=$('p1').value.trim(),b=$('p2').value.trim();
   if(!a||!b){$('warn').textContent='Escribid primero los dos nombres.';$(a?'p2':'p1').focus();return}
   $('warn').textContent='';game=g;$('stitle').textContent=GAMES[g][1];
   $('num').hidden=$('nk').hidden=g!=='cartas';
   counts();go('setup');
 }
-$('tiles').replaceChildren(...Object.entries(GAMES).map(([k,[i,t,d]])=>{const b=document.createElement('button');b.innerHTML='<i>'+i+'</i><span>'+t+'<small>'+d+'</small></span>';b.onclick=()=>pick(k);return b}));
+$('tiles').replaceChildren(...Object.entries(GAMES).map(([k,[i,t,d]])=>{const b=document.createElement('button');b.innerHTML=i+'<span>'+t+'<small>'+d+'</small></span>';b.onclick=()=>pick(k);return b}));
 seg('roles',[['fijo','Fijos'],['switch','Nos turnamos']],'fijo');
 seg('mode',[['progresivo','Progresivo'],['suave','Suave'],['picante','Picante'],['intenso','Intenso']],'progresivo');
-for(const id of ['p1','p2']){$(id).value=store(id)||'';$(id).oninput=()=>store(id,$(id).value)}
+for(const id of ['p1','p2']){$(id).value=store(id)||'';$(id).oninput=()=>{$('warn').textContent='';store(id,$(id).value)}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('quit').onclick=()=>go('setup');
+$('quit').onclick=()=>go(game==='rapido'?'home':'setup');
 $('open').onclick=()=>go('deck');
 $('start').onclick=start;
-$('next').onclick=()=>{if(deck.length)show(deck.pop())};
+$('next').onclick=()=>{if(game==='rapido')another();else if(deck.length)show(deck.pop())};
 $('pass').onclick=()=>{
+  if(game==='rapido'){flip=!flip;quickText();anim($('card'));return}
   const spare=fresh(pool().filter(x=>x.c===cur.c&&!seen.has(x)&&!deck.includes(x)))[0];
   if(!spare&&!deck.length){$('count').textContent='No quedan retos para cambiar';return}
   if(!spare)deck.unshift(cur);
@@ -303,10 +356,16 @@ let x0=null;
 $('card').ontouchstart=e=>x0=e.touches[0].clientX;
 $('card').ontouchend=e=>{if(x0!==null&&Math.abs(e.changedTouches[0].clientX-x0)>60)$('next').click();x0=null};
 $('clock').onclick=()=>{
-  clearInterval(timer);const end=Date.now()+secs*1000;
-  const tick=()=>{const l=Math.ceil((end-Date.now())/1000);$('clock').textContent=l>0?l+' s':'¡Tiempo!';if(l<=0)clearInterval(timer)};
-  tick();timer=setInterval(tick,250);
+  const sel=document.querySelector('#opts li.sel');
+  $('ttext').textContent=game==='ruleta'&&sel?sel.textContent:$('text').textContent;
+  $('timer').hidden=false;left=secs*1000;run();
 };
+$('tpause').onclick=()=>{
+  if(left<=0){left=secs*1000;run()}
+  else if(timer){left=end-Date.now();halt();paint();$('tpause').textContent='Seguir'}
+  else run();
+};
+$('tclose').onclick=stopTimer;
 $('spin').onclick=()=>{
   const k=Math.random()*labels.length|0,step=360/labels.length;
   angle+=1440+((360-(step*k+step/2)-angle)%360+360)%360;
@@ -321,271 +380,7 @@ $('use').onclick=()=>custom($('paste').value);
 $('demo').onclick=()=>{load(INCLUDED);store('mazo','');go('home')};
 load(INCLUDED);
 try{const s=store('mazo');if(s)load(s)}catch(e){}
-
-/* ---------- UNO con retos ---------- */
-// Quien crea la partida lleva todo el estado (G). El otro móvil solo recibe su vista y envía acciones.
-const PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='parados-uno-';
-const COLORS=['Rojo','Amarillo','Verde','Azul'],PACE={lento:10,normal:6,rapido:3};
-let G=null,V=null,mode=null,peer=null,conn=null,guestId=null,roomCode='',viewer=0,wild=null,armed=false,chSeq=-1,chT,retryT,netGen=0;
-const myId=store('uid')||Math.random().toString(36).slice(2);store('uid',myId);
-
-function newCards(){
-  const c=[];let id=0;const add=(col,v)=>c.push({id:id++,col,v});
-  for(let col=0;col<4;col++){add(col,'0');for(const v of ['1','2','3','4','5','6','7','8','9','⊘','⇄','+2']){add(col,v);add(col,v)}}
-  for(let i=0;i<4;i++){add(4,'★');add(4,'+4')}
-  return mix(c);
-}
-// Niveles: las categorías del JSON, de menor a mayor tono
-const levels=()=>[...new Set(all.map(x=>x.c))].sort((a,b)=>rank(a)-rank(b));
-function level(){
-  const l=levels();
-  if(G.tone!=='progresivo'){const i=l.findIndex(x=>x.toLowerCase()===G.tone);if(i>=0)return i}
-  return Math.min(l.length-1,Math.floor(Math.max(0,G.heat-1)/PACE[G.pace]));
-}
-function challenge(who,prize){
-  const l=levels(),i=prize?Math.min(l.length-1,level()+(G.tone==='progresivo'?1:0)):level();
-  const p=all.filter(x=>x.c===l[i]);
-  let free=p.filter(x=>!G.seen.has(x));
-  if(!free.length){p.forEach(x=>G.seen.delete(x));free=p.filter(x=>!G.ch||x!==G.ch.card);if(!free.length)free=p}
-  const card=fresh(free)[0];G.seen.add(card);mark(card);
-  // «Quien roba, cumple»: {sub} es quien hace de sumiso en este reto
-  const sub=G.roles==='roba'?who:1;
-  const text=card.t.replace(/\{(dom|sub)\}/gi,(m,k)=>G.names[k.toLowerCase()==='sub'?sub:1-sub]);
-  G.ch={seq:++G.seq,card,who,prize:!!prize,text,cat:card.c,sec:detect(card.t)};
-}
-function refill(){
-  if(G.pile.length)return;
-  const top=G.discard.pop();G.pile=mix(G.discard);G.discard=[top];
-}
-function take(p,n){
-  const got=[];
-  for(let i=0;i<n;i++){refill();if(!G.pile.length)break;const c=G.pile.pop();G.hands[p].push(c);got.push(c)}
-  G.heat+=got.length;return got;
-}
-const playable=c=>{const t=G.discard[G.discard.length-1];return c.col===4||c.col===G.color||c.v===t.v};
-
-function newGame(heat=0,seen=new Set()){
-  const pile=newCards(),hands=[pile.splice(-7),pile.splice(-7)];
-  const i=pile.findIndex(c=>c.col<4&&/^\d$/.test(c.v)),first=pile.splice(i,1)[0];
-  G={names:G.names,roles:G.roles,tone:G.tone,pace:G.pace,pile,hands,discard:[first],color:first.col,
-    turn:Math.random()*2|0,heat,seen,seq:G.seq||0,ch:null,win:null,drawn:null,uno:null,msg:''};
-}
-function act(p,a){
-  if(!G||!a)return;
-  const other=1-p,name=G.names[p];
-  if(a.t==='done'){if(G.ch&&a.seq===G.ch.seq)G.ch=null}
-  else if(a.t==='swap'){if(G.ch&&a.seq===G.ch.seq)challenge(G.ch.who,G.ch.prize)}
-  else if(a.t==='again'){if(G.win!==null&&!G.ch)newGame(G.heat,G.seen)}
-  else if(G.ch||G.win!==null)return;
-  else if(a.t==='catch'){
-    if(G.uno!==other)return;
-    G.uno=null;take(other,2);G.msg=G.names[other]+' no dijo «UNO»: roba 2';challenge(other);
-  }
-  else if(p!==G.turn)return;
-  else if(a.t==='draw'){
-    if(G.drawn!==null)return;
-    G.uno=null;const [c]=take(p,1);G.msg=name+' roba 1 carta';
-    if(c&&playable(c))G.drawn=c.id;else G.turn=other;
-    if(c)challenge(p);
-  }
-  else if(a.t==='pass'){if(G.drawn===null)return;G.drawn=null;G.turn=other;G.msg=name+' pasa'}
-  else if(a.t==='play'){
-    const i=G.hands[p].findIndex(c=>c.id===a.id),c=G.hands[p][i];
-    if(!c||!playable(c)||(G.drawn!==null&&G.drawn!==c.id))return;
-    if(c.col===4&&![0,1,2,3].includes(a.color))return;
-    G.hands[p].splice(i,1);G.discard.push(c);G.color=c.col===4?a.color:c.col;G.drawn=null;G.uno=null;
-    G.msg=name+' juega '+c.v+(c.col===4?' y elige '+COLORS[a.color]:'');
-    const n=c.v==='+2'?2:c.v==='+4'?4:0;
-    if(n){take(other,n);G.msg+=' · '+G.names[other]+' roba '+n}
-    // Con dos jugadores, saltar, invertir, +2 y +4 devuelven el turno
-    G.turn=n||c.v==='⊘'||c.v==='⇄'?p:other;
-    if(!G.hands[p].length){G.win=p;challenge(other,true);return}
-    if(G.hands[p].length===1){if(a.uno)G.msg+=' · ¡UNO!';else G.uno=p}
-    if(n)challenge(other);
-  }
-}
-
-function view(p){
-  const o=1-p,l=levels(),mine=G.turn===p&&!G.ch&&G.win===null;
-  return{me:p,names:G.names,turn:G.turn,win:G.win,msg:G.msg,color:G.color,top:G.discard[G.discard.length-1],
-    hand:[...G.hands[p]].sort((a,b)=>a.col-b.col||a.v.localeCompare(b.v)).map(c=>({...c,ok:mine&&playable(c)&&(G.drawn===null||G.drawn===c.id)})),
-    other:G.hands[o].length,level:level(),levels:l,drawn:mine&&G.drawn!==null,canDraw:mine&&G.drawn===null,
-    catch:G.uno===o&&!G.ch&&G.win===null,
-    ch:G.ch&&{seq:G.ch.seq,who:G.ch.who,prize:G.ch.prize,text:G.ch.text,cat:G.ch.cat,sec:G.ch.sec}};
-}
-// Recalcula y reparte las vistas
-function sync(){
-  if(!G)return;
-  if(mode==='local'){
-    // Con un móvil, la cortina aparece cuando le toca a la otra persona
-    if(!G.ch&&G.win===null&&viewer!==G.turn){viewer=G.turn;armed=false;$('curtitle').textContent='Pasa el móvil a '+G.names[viewer];$('curtain').hidden=false}
-    V=view(viewer);
-  }else{V=view(0);if(conn&&conn.open)conn.send({t:'state',v:view(1)})}
-  render();
-}
-function send(a){
-  if(mode==='guest'){if(conn&&conn.open)conn.send({t:'act',a})}
-  else{act(mode==='local'?viewer:0,a);sync()}
-}
-
-function face(el,c){el.className='uc c'+c.col;el.textContent=c.v}
-function render(){
-  if(!V)return;const o=1-V.me,mine=V.turn===V.me;
-  $('oppname').textContent=V.names[o]+' · '+V.other+(V.other===1?' carta':' cartas');
-  $('opp').replaceChildren(...Array.from({length:Math.min(V.other,15)},()=>document.createElement('i')));
-  $('heat').replaceChildren(...V.levels.map((x,i)=>{const b=document.createElement('i');if(i<=V.level)b.className='on';return b}));
-  $('heatname').textContent='Tono: '+(V.levels[V.level]||'retos');
-  face($('top'),V.top);$('colorname').textContent='Color: '+COLORS[V.color];
-  $('turn').textContent=V.win!==null?'Gana '+V.names[V.win]:mine?'Tu turno, '+V.names[V.me]:'Turno de '+V.names[V.turn];
-  $('umsg').textContent=V.msg;$('me').textContent='Cartas de '+V.names[V.me];
-  $('drawbtn').disabled=!V.canDraw;$('skipdraw').hidden=!V.drawn;$('catch').hidden=!V.catch;
-  $('call').hidden=!(mine&&V.win===null&&V.hand.length===2&&V.hand.some(c=>c.ok));
-  if($('call').hidden)armed=false;
-  $('call').className=armed?'main':'';
-  $('again').hidden=V.win===null;
-  $('hand').replaceChildren(...V.hand.map(c=>{
-    const b=document.createElement('button');face(b,c);b.disabled=!c.ok;
-    b.setAttribute('aria-label',(c.col<4?COLORS[c.col]+' ':'Comodín ')+c.v);
-    b.onclick=()=>{if(c.col===4){wild=c.id;$('picker').hidden=false}else send({t:'play',id:c.id,uno:armed})};
-    return b;
-  }));
-  const ch=V.ch;$('challenge').hidden=!ch;
-  if(ch){
-    $('picker').hidden=true;
-    $('chcat').textContent=(ch.prize?'Premio para '+V.names[V.win]:'Reto de '+V.names[ch.who])+' · '+ch.cat;
-    $('chtext').textContent=ch.text;
-    if(ch.seq!==chSeq){
-      chSeq=ch.seq;clearInterval(chT);$('chclock').hidden=!ch.sec;$('chclock').textContent='⏱ Empezar '+ch.sec+' s';
-      anim($('chbox'));
-    }
-  }else clearInterval(chT);
-}
-$('chclock').onclick=()=>{
-  clearInterval(chT);const end=Date.now()+V.ch.sec*1000;
-  const tick=()=>{const l=Math.ceil((end-Date.now())/1000);$('chclock').textContent=l>0?l+' s':'¡Tiempo!';if(l<=0)clearInterval(chT)};
-  tick();chT=setInterval(tick,250);
-};
-$('chdone').onclick=()=>send({t:'done',seq:V.ch.seq});
-$('chswap').onclick=()=>send({t:'swap',seq:V.ch.seq});
-$('drawbtn').onclick=()=>send({t:'draw'});
-$('skipdraw').onclick=()=>send({t:'pass'});
-$('catch').onclick=()=>send({t:'catch'});
-$('again').onclick=()=>send({t:'again'});
-$('call').onclick=()=>{armed=!armed;$('call').className=armed?'main':''};
-$('colors').replaceChildren(...COLORS.map((n,i)=>{const b=document.createElement('button');b.className='uc c'+i;b.textContent=n;b.style.fontSize='13px';b.onclick=()=>{$('picker').hidden=true;send({t:'play',id:wild,color:i,uno:armed})};return b}));
-$('cancel').onclick=()=>$('picker').hidden=true;
-$('reveal').onclick=()=>$('curtain').hidden=true;
-
-/* ---------- Ajustes y conexión ---------- */
-function choice(id,opts,v){
-  const box=$(id);box.dataset.v=v;
-  box.replaceChildren(...opts.map(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.className=k===v?'sel':'';b.onclick=()=>{choice(id,opts,k);$('pace').hidden=$('pacek').hidden=val('umode')!=='progresivo'};return b}));
-}
-choice('uroles',[['roba','Quien roba, cumple'],['fijo','Fijos']],'roba');
-choice('umode',[['progresivo','Progresivo'],['suave','Suave'],['picante','Picante'],['intenso','Intenso']],'progresivo');
-choice('pace',[['lento','Lento'],['normal','Normal'],['rapido','Rápido']],'normal');
-
-function names(){
-  const n=[$('p1').value.trim(),$('p2').value.trim()];
-  if(n[0]&&n[1])return n;
-  go('home');$('warn').textContent='Escribid primero los dos nombres.';$(n[0]?'p2':'p1').focus();
-}
-function setup(n){G={names:n,roles:val('uroles'),tone:val('umode'),pace:val('pace')};newGame()}
-function reset(){
-  netGen++;clearTimeout(retryT);clearInterval(chT);
-  if(peer)peer.destroy();peer=conn=G=V=guestId=mode=null;roomCode='';chSeq=-1;armed=false;
-  for(const id of ['challenge','picker','curtain','wait','hostbox'])$(id).hidden=true;
-  $('host').disabled=$('joinbtn').disabled=false;$('net').textContent='';
-}
-const waiting=t=>{$('waittext').textContent=t;$('wait').hidden=!t};
-function loadPeer(){
-  if(window.Peer)return Promise.resolve();
-  return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=PEERJS;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)});
-}
-const NOLIB='No se ha podido cargar la conexión. Revisad el acceso a internet.';
-
-$('local').onclick=()=>{
-  const n=names();if(!n)return;
-  reset();mode='local';setup(n);viewer=1-G.turn;go('uno');sync();
-};
-$('host').onclick=async()=>{
-  const n=names();if(!n)return;
-  reset();const gen=netGen;$('host').disabled=true;$('net').textContent='Creando partida…';
-  try{await loadPeer()}catch(e){if(gen===netGen){reset();$('net').textContent=NOLIB}return}
-  if(gen!==netGen)return;
-  mode='host';roomCode=Array.from({length:5},()=>rnd('ABCDEFGHJKMNPQRSTUVWXYZ23456789')).join('');
-  peer=new Peer(PREFIX+roomCode);
-  peer.on('open',()=>{$('code').textContent=roomCode;$('hostbox').hidden=false;$('net').textContent='Esperando a la otra persona. No cerréis esta pantalla.'});
-  peer.on('connection',c=>{
-    c.on('data',m=>{
-      if(gen!==netGen||!m)return;
-      if(m.t==='hello'){
-        if(guestId&&guestId!==m.id&&conn&&conn.open){c.send({t:'full'});return}
-        guestId=m.id;if(conn&&conn!==c)conn.close();conn=c;
-        if(!G)setup(n);
-        waiting('');go('uno');sync();
-      }else if(m.t==='act'&&c===conn){act(1,m.a);sync()}
-    });
-    c.on('close',()=>{if(gen===netGen&&c===conn)waiting('Se ha cortado la conexión. Esperando a que '+n[1]+' vuelva… (código '+roomCode+')')});
-  });
-  peer.on('disconnected',()=>{if(gen===netGen)retryT=setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},1500)});
-  peer.on('error',e=>{
-    if(gen!==netGen||G)return;
-    reset();$('net').textContent='No se ha podido crear la partida ('+e.type+'). Probad otra vez.';
-  });
-};
-$('joinbtn').onclick=async()=>{
-  const code=$('joincode').value.trim().toUpperCase();
-  if(code.length!==5){$('net').textContent='El código tiene 5 caracteres.';return}
-  reset();const gen=netGen;$('joinbtn').disabled=true;$('net').textContent='Conectando…';
-  try{await loadPeer()}catch(e){if(gen===netGen){reset();$('net').textContent=NOLIB}return}
-  if(gen!==netGen)return;
-  mode='guest';let joined=false,tries=0;
-  const fail=t=>{reset();go('lobby');$('net').textContent=t};
-  const retry=()=>{
-    if(gen!==netGen)return;
-    clearTimeout(retryT);
-    if(!joined&&++tries>5){fail('No se encuentra la partida. Revisad el código y que el otro móvil siga abierto.');return}
-    if(joined)waiting('Reconectando…');
-    retryT=setTimeout(connect,2000);
-  };
-  function connect(){
-    if(gen!==netGen)return;
-    if(peer.destroyed){open();return}
-    if(peer.disconnected)peer.reconnect();
-    if(conn)conn.close();
-    const c=conn=peer.connect(PREFIX+code,{reliable:true});
-    // Si el canal no llega a abrirse, se reintenta
-    retryT=setTimeout(retry,8000);
-    c.on('open',()=>{if(c===conn){clearTimeout(retryT);c.send({t:'hello',id:myId})}});
-    c.on('data',m=>{
-      if(gen!==netGen||c!==conn||!m)return;
-      if(m.t==='full'){fail('Esa partida ya tiene dos personas.');return}
-      if(m.t==='bye'){fail('La otra persona ha cerrado la partida.');return}
-      if(m.t==='state'){tries=0;if(!joined){joined=true;go('uno')}waiting('');V=m.v;render()}
-    });
-    c.on('close',()=>{if(c===conn)retry()});
-  }
-  function open(){
-    peer=new Peer();
-    peer.on('open',()=>{if(gen===netGen)connect()});
-    peer.on('error',()=>retry());
-  }
-  open();
-};
-$('share').onclick=async()=>{
-  const url=location.href.split(/[?#]/)[0]+'?sala='+roomCode;
-  try{if(navigator.share)await navigator.share({title:'Para dos',url});else{await navigator.clipboard.writeText(url);$('net').textContent='Enlace copiado.'}}catch(e){}
-};
-function leave(){
-  if(conn&&conn.open&&mode==='host'){conn.send({t:'bye'});const old=peer;peer=null;setTimeout(()=>old.destroy(),300)}
-  reset();go('lobby');
-}
-$('uquit').onclick=()=>{if(confirm('¿Salir de la partida?'))leave()};
-$('leave').onclick=leave;
-$('lback').onclick=()=>{reset();go('home')};
-const sala=new URLSearchParams(location.search).get('sala');
-if(sala){$('joincode').value=sala.slice(0,5).toUpperCase();go('lobby')}
+home();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
